@@ -39,6 +39,22 @@
       --ease-ios:       cubic-bezier(0.32, 0.72, 0, 1);
       --ease-spring:    cubic-bezier(0.34, 1.56, 0.64, 1);
       --ease-smooth:    cubic-bezier(0.65, 0, 0.35, 1);
+      --spring:         cubic-bezier(0.16, 1, 0.3, 1);
+    }
+
+    @supports (transition-timing-function: linear(0, 1)) {
+      :root {
+        --spring: linear(
+          0, 0.055, 0.173, 0.31, 0.442, 0.559, 0.657, 0.737,
+          0.801, 0.85, 0.888, 0.917, 0.939, 0.955, 0.967, 0.976,
+          0.983, 0.987, 0.991, 0.993, 0.995, 0.997, 0.998, 0.998, 1
+        );
+        --ease-spring: linear(
+          0, 0.069, 0.219, 0.392, 0.555, 0.692, 0.799, 0.879,
+          0.934, 0.97, 0.992, 1.004, 1.009, 1.011, 1.011, 1.009,
+          1.007, 1.005, 1.004, 1.002, 1.001, 1.001, 1, 1, 1
+        );
+      }
     }
 
     html {
@@ -185,7 +201,8 @@
     }
 
     body.is-paused .orb,
-    body.is-paused .status-dot::after {
+    body.is-paused .status-dot::after,
+    body.is-paused .ticker-track {
       animation-play-state: paused;
     }
 
@@ -198,13 +215,15 @@
     }
 
     .wrap,
-    footer {
+    footer,
+    .ticker {
       opacity: 0;
       transition: opacity 0.7s var(--ease-out);
     }
 
     body.is-ready .wrap,
-    body.is-ready footer {
+    body.is-ready footer,
+    body.is-ready .ticker {
       opacity: 1;
     }
 
@@ -223,7 +242,7 @@
       transform: translate3d(0, 0, 0);
       transition:
         opacity   0.9s var(--ease-out)  var(--d, 0s),
-        transform 1.2s var(--ease-expo) var(--d, 0s);
+        transform 1.2s var(--spring)    var(--d, 0s);
     }
 
     .reveal.hide-up {
@@ -439,7 +458,7 @@
       transform: translate3d(0, 0, 0);
       transition:
         opacity   0.9s var(--ease-out)  calc(0.05s + var(--n, 0) * 0.12s),
-        transform 1.2s var(--ease-expo) calc(0.05s + var(--n, 0) * 0.12s);
+        transform 1.2s var(--spring)    calc(0.05s + var(--n, 0) * 0.12s);
     }
 
     .section-head {
@@ -760,7 +779,7 @@
       height: 100%;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='100%25'%3E%3Cline x1='1' y1='0' x2='1' y2='100%25' stroke='%237a1f1f' stroke-width='1.1'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
       clip-path: inset(0 0 100% 0);
-      transition: clip-path 0.8s var(--ease-ios);
+      transition: clip-path 0.3s ease;
     }
 
     .tool-branch:first-child::before {
@@ -781,11 +800,12 @@
       height: 2px;
       background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='2'%3E%3Cline x1='0' y1='1' x2='100%25' y2='1' stroke='%237a1f1f' stroke-width='1.1'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
       clip-path: inset(0 100% 0 0);
-      transition: clip-path 0.5s cubic-bezier(0.22, 0.61, 0.36, 1);
+      transition: clip-path 0.3s ease;
     }
 
     .tool-branch.visible::before {
       clip-path: inset(0 0 0 0);
+      transition: clip-path 0.8s var(--ease-ios);
     }
 
     .tool-branch.visible::after {
@@ -973,6 +993,7 @@
       .contact-links.visible .contact-link { animation: none; }
       .lines .ln { opacity: 1; transform: none; transition: none; }
       .contact-link, .contact-link svg, .tag,
+      .btc-copy-hint > span, .btc-copy-hint path,
       .nk-panel, .nk-panel-inner, .nk-toggle { transition: none !important; }
     }
 
@@ -1012,17 +1033,177 @@
     }
 
     .btc-copy-hint {
+      display: grid;
       font-family: 'JetBrains Mono', monospace;
       font-size: 0.58rem;
       color: var(--ink-muted);
       letter-spacing: 0.06em;
       text-transform: uppercase;
       margin-top: 0.4rem;
-      transition: color 0.2s;
     }
 
-    .btc-copy-hint.copied {
+    .btc-copy-hint > span {
+      grid-area: 1 / 1;
+      display: flex;
+      align-items: center;
+      gap: 0.35rem;
+      transition:
+        opacity   0.25s ease,
+        transform 0.4s var(--ease-spring);
+    }
+
+    .hint-done {
       color: var(--green);
+      opacity: 0;
+      transform: translate3d(0, 4px, 0);
+    }
+
+    .btc-copy-hint svg {
+      width: 11px;
+      height: 11px;
+      flex-shrink: 0;
+    }
+
+    .btc-copy-hint path {
+      fill: none;
+      stroke: currentColor;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      stroke-dasharray: 15;
+      stroke-dashoffset: 15;
+      transition: stroke-dashoffset 0.35s var(--ease-out) 0.1s;
+    }
+
+    .btc-copy-hint.copied .hint-idle {
+      opacity: 0;
+      transform: translate3d(0, -4px, 0);
+    }
+
+    .btc-copy-hint.copied .hint-done {
+      opacity: 1;
+      transform: translate3d(0, 0, 0);
+    }
+
+    .btc-copy-hint.copied path {
+      stroke-dashoffset: 0;
+    }
+
+    .sr-only {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
+      white-space: nowrap;
+    }
+
+    .ticker {
+      position: relative;
+      z-index: 2;
+      display: flex;
+      align-items: center;
+      min-height: 2.5rem;
+      overflow: hidden;
+      background: var(--page-warm);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .ticker::before,
+    .ticker::after {
+      content: '';
+      position: absolute;
+      top: 0;
+      bottom: 0;
+      width: 2.25rem;
+      z-index: 1;
+      pointer-events: none;
+    }
+
+    .ticker::before {
+      left: 0;
+      background: linear-gradient(90deg, var(--page-warm), transparent);
+    }
+
+    .ticker::after {
+      right: 0;
+      background: linear-gradient(270deg, var(--page-warm), transparent);
+    }
+
+    .ticker-track {
+      display: flex;
+      flex-shrink: 0;
+      width: max-content;
+      animation: ticker-loop 46s linear infinite;
+      will-change: transform;
+    }
+
+    .ticker-group {
+      flex-shrink: 0;
+      display: flex;
+      align-items: center;
+      list-style: none;
+    }
+
+    .ticker-group li {
+      display: flex;
+      align-items: center;
+      padding: 0.65rem 0;
+      white-space: nowrap;
+      font-family: 'Inter', sans-serif;
+      font-size: 0.76rem;
+      font-weight: 500;
+      letter-spacing: 0.01em;
+      color: var(--ink-soft);
+    }
+
+    .ticker-group li::after {
+      content: '';
+      flex-shrink: 0;
+      width: 1px;
+      height: 14px;
+      margin: 0 2.25rem;
+      background: var(--maroon-border);
+    }
+
+    @keyframes ticker-loop {
+      from { transform: translate3d(0, 0, 0); }
+      to   { transform: translate3d(-33.3333%, 0, 0); }
+    }
+
+    .ticker.is-held .ticker-track,
+    .ticker.is-offscreen .ticker-track {
+      animation-play-state: paused;
+    }
+
+    @media (hover: hover) {
+      .ticker:hover .ticker-track { animation-play-state: paused; }
+    }
+
+    @media (prefers-reduced-motion: reduce) {
+      .ticker-track {
+        width: 100%;
+        flex-shrink: 1;
+        animation: none;
+        will-change: auto;
+      }
+
+      .ticker-group[aria-hidden="true"],
+      .ticker::before,
+      .ticker::after,
+      .ticker-group li::after {
+        display: none;
+      }
+
+      .ticker-group {
+        flex-shrink: 1;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 0.1rem 1.6rem;
+        padding: 0.55rem 1.1rem;
+      }
+
+      .ticker-group li { padding: 0; }
     }
 
     footer {
@@ -1061,6 +1242,12 @@
       .tool-title {
         font-size: 1.2rem;
       }
+      .ticker-group li {
+        font-size: 0.72rem;
+      }
+      .ticker-group li::after {
+        margin: 0 1.6rem;
+      }
     }
 
     .hide-up::before,
@@ -1091,7 +1278,7 @@
 
   <noscript>
     <style>
-      .wrap, footer { opacity: 1; }
+      .wrap, footer, .ticker { opacity: 1; }
       .reveal, .lines .ln { opacity: 1; transform: none; }
       .svc-line.reveal { clip-path: none; }
       .eyebrow::before, .designation::before, .svc::after { clip-path: none; }
@@ -1102,6 +1289,10 @@
       .nk-steps li, .nk-result { opacity: 1; transform: none; }
       .nk-rule { clip-path: none; }
       .nk-brace { transform: none; }
+      .ticker-track { width: 100%; flex-shrink: 1; animation: none; }
+      .ticker-group[aria-hidden="true"], .ticker::before, .ticker::after, .ticker-group li::after { display: none; }
+      .ticker-group { flex-shrink: 1; flex-wrap: wrap; justify-content: center; gap: 0.1rem 1.6rem; padding: 0.55rem 1.1rem; }
+      .ticker-group li { padding: 0; }
     </style>
   </noscript>
 </head>
@@ -1110,6 +1301,32 @@
   <div class="orb orb-1"></div>
   <div class="orb orb-2"></div>
   <div class="orb orb-3"></div>
+
+  <div class="ticker" id="ticker" role="region" aria-label="Security notice">
+    <div class="ticker-track">
+        <ul class="ticker-group">
+            <li>No credentials or private keys are ever required</li>
+            <li>All files and findings remain strictly confidential</li>
+            <li>This site uses no cookies, analytics or trackers</li>
+            <li>Malicious samples must be sent in an encrypted archive</li>
+            <li>Authorization must be confirmed before any analysis begins</li>
+        </ul>
+        <ul class="ticker-group" aria-hidden="true">
+            <li>No credentials or private keys are ever required</li>
+            <li>All files and findings remain strictly confidential</li>
+            <li>This site uses no cookies, analytics or trackers</li>
+            <li>Malicious samples must be sent in an encrypted archive</li>
+            <li>Authorization must be confirmed before any analysis begins</li>
+        </ul>
+        <ul class="ticker-group" aria-hidden="true">
+            <li>No credentials or private keys are ever required</li>
+            <li>All files and findings remain strictly confidential</li>
+            <li>This site uses no cookies, analytics or trackers</li>
+            <li>Malicious samples must be sent in an encrypted archive</li>
+            <li>Authorization must be confirmed before any analysis begins</li>
+        </ul>
+    </div>
+  </div>
 
   <div class="wrap">
 
@@ -1355,7 +1572,14 @@
           BTC ADDRESS · BSC NETWORK
         </p>
         <p class="btc-addr" id="btc-addr">0xa76cc6965902c52c4ffb7a5750c4893431894ad9</p>
-        <p class="btc-copy-hint" id="btc-hint">tap to copy</p>
+        <p class="btc-copy-hint" id="btc-hint">
+          <span class="hint-idle">tap to copy</span>
+          <span class="hint-done" aria-hidden="true">
+            <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M3 8.5l3.2 3.2L13 4.8" /></svg>
+            copied
+          </span>
+        </p>
+        <span class="sr-only" id="btc-live" aria-live="polite"></span>
       </div>
 
     </section>
@@ -1371,7 +1595,7 @@
   <script>
     window.SITE_STATUS = {
       state: "online",
-      since: "2026-11-07T21:00:00+06:00"
+      since: "2026-12-07T14:26:00+06:00"
     };
   </script>
 
@@ -1435,14 +1659,17 @@
 
     var btcAddress = document.getElementById('btc-addr');
     var copyHint   = document.getElementById('btc-hint');
+    var btcLive    = document.getElementById('btc-live');
     var btcCopying = false;
+    var copyTimer  = null;
 
     function showCopied() {
-      copyHint.textContent = 'copied!';
       copyHint.classList.add('copied');
-      setTimeout(function () {
-        copyHint.textContent = 'tap to copy';
+      btcLive.textContent = 'Address copied';
+      clearTimeout(copyTimer);
+      copyTimer = setTimeout(function () {
         copyHint.classList.remove('copied');
+        btcLive.textContent = '';
         btcCopying = false;
       }, 2000);
     }
@@ -1492,7 +1719,6 @@
     });
 
     var revealEls = document.querySelectorAll('.reveal, .lines');
-    var ONE_SHOT  = '.tool-branch';
 
     var scrollObserver = new IntersectionObserver(function (entries) {
       entries.forEach(function (entry) {
@@ -1502,7 +1728,6 @@
         if (ratio >= 0.15) {
           el.classList.remove('hide-up');
           el.classList.add('visible');
-          if (el.closest(ONE_SHOT)) scrollObserver.unobserve(el);
         } else if (ratio === 0) {
           el.classList.remove('visible');
           if (entry.boundingClientRect.top < 0) {
@@ -1651,6 +1876,30 @@
           });
         });
       });
+    })();
+
+    (function () {
+      var ticker = document.getElementById('ticker');
+      if (!ticker) return;
+
+      function hold() {
+        ticker.classList.add('is-held');
+      }
+
+      function release() {
+        ticker.classList.remove('is-held');
+      }
+
+      ticker.addEventListener('pointerdown', hold);
+      ['pointerup', 'pointercancel', 'pointerleave'].forEach(function (type) {
+        ticker.addEventListener(type, release);
+      });
+
+      if ('IntersectionObserver' in window) {
+        new IntersectionObserver(function (entries) {
+          ticker.classList.toggle('is-offscreen', !entries[0].isIntersecting);
+        }, { threshold: 0 }).observe(ticker);
+      }
     })();
 
     var fontFaces = [
