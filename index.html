@@ -222,8 +222,7 @@ body.is-ready .ticker {
   opacity: 1;
 }
 
-.reveal,
-.tool-branch > * {
+.reveal {
   opacity: 0;
   transform: translateY(20px);
   transition:
@@ -231,8 +230,7 @@ body.is-ready .ticker {
     transform 0.5s var(--ease-out);
 }
 
-.reveal.visible,
-.tool-branch.visible > * {
+.reveal.visible {
   opacity: 1;
   transform: none;
   transition:
@@ -240,8 +238,7 @@ body.is-ready .ticker {
     transform 1.2s var(--spring)   var(--d, 0s);
 }
 
-.reveal.hide-up,
-.tool-branch.hide-up > * {
+.reveal.hide-up {
   opacity: 0;
   transform: translateY(-12px);
   transition: none;
@@ -296,7 +293,6 @@ h1 {
 .section-head h2,
 .intro-lead,
 .svc-title,
-.tool-title,
 .flow-result,
 .contact-lead {
   text-wrap: pretty;
@@ -619,122 +615,18 @@ h1 {
 .nk-open .flow-brace { transition-delay: 0.2s; }
 .nk-open .flow-result { transition-delay: 0.75s; }
 
-.tools-section {
+.work-section {
   border-bottom: 1px solid var(--line);
   padding: var(--gap) 0;
 }
 
-.tools-tree {
-  padding-left: 1.4rem;
+.work-meta {
+  margin-bottom: 0.4rem;
+  font-size: 0.8rem;
+  color: var(--maroon);
 }
 
-.tool-branch {
-  position: relative;
-  padding-bottom: 1.6rem;
-}
-
-.tool-branch:last-child {
-  padding-bottom: 0;
-}
-
-.tool-branch::before,
-.tool-branch::after {
-  content: '';
-  position: absolute;
-}
-
-.tool-branch::before {
-  top: 0;
-  left: calc(-1.12rem - 0.5px);
-  width: 2px;
-  height: 100%;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='2' height='100%25'%3E%3Cline x1='1' y1='0' x2='1' y2='100%25' stroke='%237a1f1f' stroke-width='1.1'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-  transform: scaleY(0);
-  transform-origin: 50% 0;
-  transition: transform 0.3s ease;
-}
-
-.tool-branch:first-child::before {
-  top: 0.8rem;
-  height: calc(100% - 0.8rem);
-}
-
-.tool-branch:last-child::before {
-  height: 0.8rem;
-}
-
-.tool-branch::after {
-  top: calc(0.8rem - 0.5px);
-  left: -1.12rem;
-  width: 0.85rem;
-  height: 2px;
-  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='100%25' height='2'%3E%3Cline x1='0' y1='1' x2='100%25' y2='1' stroke='%237a1f1f' stroke-width='1.1'/%3E%3C/svg%3E") 0 0 / 100% 100% no-repeat;
-  transform: scaleX(0);
-  transform-origin: 0 50%;
-  transition: transform 0.3s ease;
-}
-
-.tool-branch.visible::before {
-  transform: scaleY(1);
-  transition: transform 0.9s var(--ease-expo) calc(var(--d, 0s) + 0.05s);
-}
-
-.tool-branch.visible::after {
-  transform: scaleX(1);
-  transition: transform 0.7s var(--ease-expo) calc(var(--d, 0s) + 0.2s);
-}
-
-.tool-title {
-  font-family: 'Cormorant Garamond', serif;
-  font-size: 1.3rem;
-  font-weight: 700;
-  line-height: 1.2;
-  letter-spacing: -0.01em;
-  color: var(--ink);
-  margin-bottom: 0.65rem;
-}
-
-.tools-row {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 0.42rem;
-}
-
-.tag {
-  font-family: 'JetBrains Mono', monospace;
-  font-size: 0.68rem;
-  background: var(--page-warm);
-  border: 1px solid var(--line);
-  color: var(--ink-soft);
-  padding: 0.28rem 0.68rem;
-  border-radius: 0.2rem;
-  letter-spacing: 0.04em;
-  text-decoration: none;
-  cursor: pointer;
-  display: inline-block;
-  touch-action: manipulation;
-  transition:
-    border-color     0.3s var(--ease-out),
-    background-color 0.3s var(--ease-out),
-    color            0.3s var(--ease-out),
-    transform        0.4s var(--ease-spring),
-    box-shadow       0.4s var(--ease-out);
-}
-
-@media (hover: hover) {
-  .tag:hover {
-    border-color: var(--maroon-border);
-    background: var(--maroon-soft);
-    color: var(--maroon);
-    transform: translate3d(0, -1px, 0);
-    box-shadow: 0 2px 6px rgba(122, 31, 31, 0.06);
-  }
-}
-
-.tag:focus-visible {
-  outline: 2px solid var(--maroon);
-  outline-offset: 2px;
-}
+.work-section article + article { margin-top: 1.75rem; }
 
 .contact-lead {
   font-size: 1rem;
@@ -799,8 +691,7 @@ h1 {
   outline-offset: 2px;
 }
 
-.contact-links.visible .contact-link,
-.tool-branch.visible .tag {
+.contact-links.visible .contact-link {
   animation: soft-in 0.7s var(--ease-out) backwards;
 }
 
@@ -808,17 +699,11 @@ h1 {
   animation-delay: calc(0.2s + var(--n, 0) * 50ms);
 }
 
-.tool-branch.visible .tag {
-  animation-delay: calc(0.3s + var(--n, 0) * 40ms + var(--d, 0s));
-}
-
 @keyframes soft-in {
   from { opacity: 0; }
   to   { opacity: 1; }
 }
 
-.tag:active,
-.tag.pressed,
 .contact-link:active,
 .contact-link.pressed {
   background: var(--maroon-soft);
@@ -1054,7 +939,6 @@ footer {
   .contact-section  { padding-bottom: 3rem; }
   .flow-steps li     { font-size: 0.86rem; padding: 0.35rem 0.3rem; }
   .flow-result       { font-size: 1.12rem; }
-  .tool-title       { font-size: 1.2rem; }
   .ticker-group li  { font-size: 0.72rem; }
   .ticker-group li::after { margin: 0 1.6rem; }
 }
@@ -1068,7 +952,6 @@ footer {
   html { scroll-behavior: auto; }
 
   .reveal, .reveal.visible, .reveal.hide-up,
-  .tool-branch > *, .tool-branch.visible > *, .tool-branch.hide-up > *,
   .lines .ln,
   .svc-line.reveal, .svc-line.reveal.visible, .svc-line.reveal.hide-up {
     opacity: 1;
@@ -1078,15 +961,12 @@ footer {
 
   .eyebrow::before,
   .designation::before,
-  .svc::after,
-  .tool-branch::before,
-  .tool-branch::after {
+  .svc::after {
     transform: none;
     transition: none;
   }
 
-  .contact-links.visible .contact-link,
-  .tool-branch.visible .tag {
+  .contact-links.visible .contact-link {
     animation: none;
   }
 
@@ -1094,7 +974,7 @@ footer {
     transition: none;
   }
 
-  .contact-link, .contact-link svg, .tag, .btc-addr,
+  .contact-link, .contact-link svg, .btc-addr,
   .btc-copy-hint > span, .btc-copy-hint path,
   .nk-panel, .nk-panel-inner, .nk-toggle {
     transition: none !important;
@@ -1129,10 +1009,9 @@ footer {
   <noscript>
     <style>
       .wrap, footer, .ticker { opacity: 1; }
-      .reveal, .lines .ln, .tool-branch > * { opacity: 1; transform: none; }
+      .reveal, .lines .ln { opacity: 1; transform: none; }
       .svc-line.reveal,
-      .eyebrow::before, .designation::before, .svc::after,
-      .tool-branch::before, .tool-branch::after { transform: none; }
+      .eyebrow::before, .designation::before, .svc::after { transform: none; }
       .nk-panel { grid-template-rows: 1fr; }
       .nk-panel-inner { visibility: visible; opacity: 1; }
       .nk-toggle { border-bottom: 0; cursor: text; }
@@ -1184,7 +1063,7 @@ footer {
       <p class="designation reveal" style="--d: 0.28s">Former Member Of VXNET Services</p>
       <p class="contact-lead reveal" style="--d: 0.38s">
         I reverse engineer binaries, decrypt locked files, and deobfuscate code.
-        Python, C, C++ and anything compiled.
+        Python, C, C++, .NET, Kotlin, Rust and anything compiled.
       </p>
     </header>
 
@@ -1291,74 +1170,26 @@ footer {
 
     </section>
 
-    <section class="tools-section">
-      <div class="section-head reveal"><h2>Tools &amp; Languages</h2></div>
+    <section class="work-section">
+      <div class="section-head reveal"><h2>Case Files</h2></div>
 
-      <div class="tools-tree">
+      <article class="reveal">
+        <p class="svc-title">Obfuscated Python script</p>
+        <p class="work-meta">Deobfuscation challenge, July 2026</p>
+        <p class="contact-lead">Three layers: a string-slicing header, a zlib-compressed marshal blob and flattened control flow padded with junk. I worked through it with marshal.loads() and dis, without running the code.</p>
+      </article>
 
-        <div class="tool-branch">
-          <p class="tool-title">Disassemblers &amp; Debuggers</p>
-          <div class="tools-row">
-            <a class="tag" href="https://www.sourceware.org/gdb/"                  target="_blank" rel="noopener">GDB</a>
-            <a class="tag" href="https://github.com/NationalSecurityAgency/ghidra" target="_blank" rel="noopener">Ghidra</a>
-            <a class="tag" href="https://github.com/x64dbg/x64dbg"                 target="_blank" rel="noopener">x64dbg</a>
-            <a class="tag" href="https://learn.microsoft.com/en-us/windows-hardware/drivers/debugger/" target="_blank" rel="noopener">WinDbg</a>
-            <a class="tag" href="https://hex-rays.com/ida-pro"                     target="_blank" rel="noopener">IDA Pro</a>
-            <a class="tag" href="https://github.com/radareorg/radare2"             target="_blank" rel="noopener">radare2</a>
-            <a class="tag" href="https://www.gnu.org/software/binutils"            target="_blank" rel="noopener">objdump</a>
-            <a class="tag" href="https://binary.ninja"                             target="_blank" rel="noopener">Binary Ninja</a>
-          </div>
-        </div>
+      <article class="reveal">
+        <p class="svc-title">Lost source code</p>
+        <p class="work-meta">Typical request</p>
+        <p class="contact-lead">Your Nuitka-built program still runs, but the source is gone. I unpack it, read the constants blob and call patterns, and hand back readable Python logic with notes.</p>
+      </article>
 
-        <div class="tool-branch">
-          <p class="tool-title">Dynamic Analysis</p>
-          <div class="tools-row">
-            <a class="tag" href="https://github.com/frida/frida"                   target="_blank" rel="noopener">Frida</a>
-            <a class="tag" href="https://github.com/strace/strace"                 target="_blank" rel="noopener">strace</a>
-            <a class="tag" href="https://www.wireshark.org"                        target="_blank" rel="noopener">Wireshark</a>
-            <a class="tag" href="https://github.com/mitmproxy/mitmproxy"           target="_blank" rel="noopener">mitmproxy</a>
-            <a class="tag" href="https://github.com/kevoreilly/CAPEv2"             target="_blank" rel="noopener">CAPE Sandbox</a>
-            <a class="tag" href="https://learn.microsoft.com/en-us/sysinternals/downloads/procmon" target="_blank" rel="noopener">Process Monitor</a>
-          </div>
-        </div>
-
-        <div class="tool-branch">
-          <p class="tool-title">Triage &amp; Detection</p>
-          <div class="tools-row">
-            <a class="tag" href="https://github.com/upx/upx"                       target="_blank" rel="noopener">UPX</a>
-            <a class="tag" href="https://github.com/VirusTotal/yara"               target="_blank" rel="noopener">YARA</a>
-            <a class="tag" href="https://github.com/mandiant/capa"                 target="_blank" rel="noopener">capa</a>
-            <a class="tag" href="https://github.com/mandiant/flare-floss"          target="_blank" rel="noopener">FLOSS</a>
-            <a class="tag" href="https://github.com/hasherezade/pe-bear"           target="_blank" rel="noopener">PE-bear</a>
-            <a class="tag" href="https://github.com/horsicq/Detect-It-Easy"        target="_blank" rel="noopener">Detect It Easy</a>
-          </div>
-        </div>
-
-        <div class="tool-branch">
-          <p class="tool-title">Python &amp; Packaged Apps</p>
-          <div class="tools-row">
-            <a class="tag" href="https://github.com/rocky/python-xdis"             target="_blank" rel="noopener">xdis</a>
-            <a class="tag" href="https://github.com/zrax/pycdc"                    target="_blank" rel="noopener">pycdc</a>
-            <a class="tag" href="https://github.com/Nuitka/Nuitka"                 target="_blank" rel="noopener">Nuitka</a>
-            <a class="tag" href="https://github.com/rocky/python-uncompyle6"       target="_blank" rel="noopener">uncompyle6</a>
-            <a class="tag" href="https://github.com/rocky/python-decompile3"       target="_blank" rel="noopener">decompyle3</a>
-            <a class="tag" href="https://github.com/pyinstaller/pyinstaller"       target="_blank" rel="noopener">PyInstaller</a>
-            <a class="tag" href="https://github.com/extremecoders-re/pyinstxtractor" target="_blank" rel="noopener">pyinstxtractor</a>
-            <a class="tag" href="https://github.com/extremecoders-re/nuitka-extractor" target="_blank" rel="noopener">nuitka-extractor</a>
-          </div>
-        </div>
-
-        <div class="tool-branch">
-          <p class="tool-title">Languages</p>
-          <div class="tools-row">
-            <a class="tag" href="https://www.python.org"                           target="_blank" rel="noopener">Python</a>
-            <a class="tag" href="https://gcc.gnu.org"                              target="_blank" rel="noopener">C / C++</a>
-            <a class="tag" href="https://developer.mozilla.org/en-US/docs/Web/JavaScript" target="_blank" rel="noopener">JavaScript</a>
-            <a class="tag" href="https://www.intel.com/content/www/us/en/developer/articles/technical/intel-sdm.html" target="_blank" rel="noopener">x86 / x64 ASM</a>
-          </div>
-        </div>
-
-      </div>
+      <article class="reveal">
+        <p class="svc-title">Suspicious Windows file</p>
+        <p class="work-meta">Typical request</p>
+        <p class="contact-lead">You send it in an encrypted archive. I run it in isolation, trace its system and network calls, and report what it does, how dangerous it is and what to block.</p>
+      </article>
     </section>
 
     <section class="contact-section">
@@ -1536,9 +1367,9 @@ footer {
   };
 
   const initReveal = () => {
-    const items = $$('.reveal, .lines, .tool-branch');
+    const items = $$('.reveal, .lines');
 
-    $$('.tools-row, .contact-links').forEach((group) => {
+    $$('.contact-links').forEach((group) => {
       Array.from(group.children).forEach((el, i) => el.style.setProperty('--n', i));
     });
 
@@ -1553,13 +1384,8 @@ footer {
     }
 
     const observer = new IntersectionObserver((entries) => {
-      let order = 0;
-
       for (const { target: el, intersectionRatio, boundingClientRect } of entries) {
         if (intersectionRatio >= 0.15) {
-          if (el.matches('.tool-branch:not(.visible)')) {
-            el.style.setProperty('--d', `${order++ * 90}ms`);
-          }
           show(el);
         } else if (intersectionRatio === 0) {
           el.classList.remove('visible');
@@ -1643,7 +1469,7 @@ footer {
     const HOLD = 220;
     const DELAY = 60;
 
-    $$('.tag, .contact-link, .nk-toggle').forEach((el) => {
+    $$('.contact-link, .nk-toggle').forEach((el) => {
       let showTimer = 0;
       let hideTimer = 0;
       let shownAt = 0;
