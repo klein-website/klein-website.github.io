@@ -635,11 +635,12 @@
       }
 
       .nk-panel {
-        height: 0;
-        overflow: hidden;
+        display: grid;
+        grid-template-rows: 0fr;
+        transition: grid-template-rows 0.7s var(--spring);
       }
       .nk-open .nk-panel {
-        height: auto;
+        grid-template-rows: 1fr;
       }
       .nk-panel-inner {
         min-height: 0;
@@ -997,8 +998,7 @@
         box-shadow: none;
       }
 
-      .nk-toggle:active,
-      .nk-toggle.pressed {
+      .nk-toggle:active {
         background: var(--maroon-soft);
       }
 
@@ -1509,7 +1509,7 @@
         }
 
         .nk-panel {
-          height: auto;
+          grid-template-rows: 1fr;
         }
         .nk-panel-inner {
           visibility: visible;
@@ -2141,32 +2141,17 @@
         const initPanels = () => {
           $$(".svc-expand").forEach((item) => {
             const toggle = $(".nk-toggle", item);
-            const panel = $(".nk-panel", item);
-            let running;
             let open = false,
               closeTimer = 0,
               lastScroll = 0;
             const noteScroll = () => {
               lastScroll = Date.now();
             };
-            const setOpen = (next, instant = false) => {
+            const setOpen = (next) => {
               if (open === next) return;
               open = next;
-              const from = panel.offsetHeight;
-              running?.stop();
-              panel.style.height = "";
               item.classList.toggle("nk-open", open);
               toggle.setAttribute("aria-expanded", String(open));
-              if (motion && !instant && !calm.matches) {
-                const to = panel.offsetHeight;
-                panel.style.height = `${from}px`;
-                running = motion.animate(
-                  panel,
-                  { height: [`${from}px`, `${to}px`] },
-                  { type: "spring", visualDuration: 0.45, bounce: 0 },
-                );
-                running.then(() => (panel.style.height = ""));
-              }
               if (open) window.addEventListener("scroll", noteScroll, { passive: true });
               else window.removeEventListener("scroll", noteScroll);
             };
@@ -2175,7 +2160,7 @@
               const top = window.scrollY;
               item.classList.add("nk-instant");
               root.style.overflowAnchor = "none";
-              setOpen(false, true);
+              setOpen(false);
               const delta = before - item.offsetHeight;
               if (above && delta > 0) {
                 root.style.scrollBehavior = "auto";
@@ -2212,16 +2197,17 @@
 
         const initPress = () => {
           if (!motion) return;
-          motion.press(".tag, .contact-link, .nk-toggle", (el) => {
+          motion.press(".tag, .contact-link", (el) => {
             el.classList.add("pressed");
-            if (!calm.matches) motion.animate(el, { transform: "scale(0.95)" }, { duration: 0.12 });
+            if (!calm.matches)
+              motion.animate(el, { transform: ["scale(1)", "scale(0.95)"] }, { duration: 0.12 });
             return () => {
               el.classList.remove("pressed");
               if (calm.matches) return;
               motion
                 .animate(
                   el,
-                  { transform: "scale(1)" },
+                  { transform: ["scale(0.95)", "scale(1)"] },
                   { type: "spring", visualDuration: 0.35, bounce: 0.35 },
                 )
                 .then(() => (el.style.transform = ""));
