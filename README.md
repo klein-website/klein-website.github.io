@@ -19,27 +19,6 @@ My reverse engineering portfolio, written by hand in a single HTML file. No fram
 - Respects reduced-motion settings and stays readable without JavaScript
 - No cookies or analytics (Google Fonts and jsDelivr are the only third-party requests)
 
-## Changelog
-
-### 27 December 2026
-
-#### Added
-
-- YouTube-style loading skeleton
-
-#### Changed
-
-- Renamed “Tools & Languages” to “Toolkit”
-- Switched social icons to Simple Icons and made the buttons slightly larger
-- Larger text, with the system font on Apple devices
-- Easier tapping on phones, spacing for notches and a still background on touch screens
-- New spring tap effect on buttons; the Nuitka and PYC links no longer shrink when tapped
-- Reformatted the code
-
-#### Removed
-
-- Symbol Recovery tools (GoReSym and rustfilt)
-
 ## License
 
 Public domain under [The Unlicense](LICENSE). Fonts, brand icons and trademarks remain under their owners’ terms.
