@@ -14,6 +14,7 @@ My reverse engineering portfolio, written by hand in a single HTML file. No fram
 
 - Plain HTML, CSS and JavaScript in one file, about 70 KB
 - Expandable decode trees for Nuitka and Python bytecode
+- Two-column desktop layout, with safe-area support for notched phones
 - Shimmer loading skeleton
 - Smooth CSS animations, with [Motion](https://motion.dev) for the tap effect on buttons
 - Respects reduced-motion settings and stays readable without JavaScript
