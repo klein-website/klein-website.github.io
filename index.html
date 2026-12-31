@@ -568,10 +568,18 @@
         transition: color 0.25s var(--ease-out);
       }
 
+      .nk-head .svc-title {
+        font-family: "Cormorant Garamond", serif;
+        font-size: 1.375rem;
+        font-weight: 700;
+        line-height: 1.15;
+        letter-spacing: -0.018em;
+        margin-bottom: 0.35rem;
+      }
+
       @media (hover: hover) {
         .svc:not(.svc-expand):hover .svc-title,
-        .svc-main:hover .svc-title,
-        .nk-head:hover .svc-title {
+        .svc-main:hover .svc-title {
           color: var(--red);
         }
       }
@@ -1522,6 +1530,12 @@
         header,
         .sk-page {
           padding-top: 3rem;
+        }
+
+        header,
+        .intro-section,
+        .sk-page {
+          padding-left: calc(200px + 2rem);
         }
 
         .services-section,
