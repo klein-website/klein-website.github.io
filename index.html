@@ -517,10 +517,6 @@
         color: var(--ink);
       }
 
-      .section-head.services h2 {
-        font-size: clamp(2.1rem, 5vw, 4rem);
-      }
-
       .services-section {
         border-bottom: 1px solid var(--line);
         padding: var(--gap) 0;
@@ -674,7 +670,7 @@
         transition: none !important;
       }
 
-      .nk-word {
+      .nowrap {
         white-space: nowrap;
       }
 
@@ -873,7 +869,7 @@
       .tools-row {
         display: flex;
         flex-wrap: wrap;
-        gap: 0.42rem;
+        gap: 0.4rem;
       }
 
       .tag {
@@ -883,7 +879,7 @@
         border: 1px solid var(--line);
         color: var(--ink-soft);
         min-height: 2.25rem;
-        padding: 0.28rem 0.8rem;
+        padding: 0.28rem 0.65rem;
         border-radius: 0.2rem;
         letter-spacing: 0.04em;
         text-decoration: none;
@@ -920,6 +916,7 @@
         padding: var(--gap) 0;
       }
       .case dl {
+        max-width: 560px;
         display: grid;
         grid-template-columns: 5rem minmax(0, 1fr);
         gap: 0.25rem 1rem;
@@ -947,22 +944,23 @@
       }
 
       .contact-links {
-        display: flex;
-        flex-wrap: wrap;
-        gap: 0.55rem;
-        align-items: center;
+        display: grid;
+        grid-template-columns: repeat(3, minmax(0, 1fr));
+        gap: 0.5rem;
       }
 
       .contact-link {
         display: inline-flex;
         align-items: center;
+        justify-content: center;
+        white-space: nowrap;
         gap: 0.5rem;
         font-size: 0.875rem;
         font-weight: 400;
         color: var(--ink-soft);
         text-decoration: none;
         min-height: 2.5rem;
-        padding: 0.4rem 0.9rem;
+        padding: 0.4rem 0.35rem;
         border: 1px solid var(--line);
         border-radius: 0.25rem;
         touch-action: manipulation;
@@ -972,6 +970,18 @@
           background-color 0.3s var(--ease-out),
           translate 0.4s var(--ease-spring),
           box-shadow 0.4s var(--ease-out);
+      }
+
+      @media (min-width: 700px) {
+        .contact-links {
+          max-width: 21.25rem;
+        }
+      }
+
+      @media (max-width: 359px) {
+        .contact-links {
+          grid-template-columns: repeat(2, minmax(0, 1fr));
+        }
       }
 
       .contact-link svg {
@@ -1255,6 +1265,16 @@
           padding: 0 1.1rem;
         }
 
+        .eyebrow {
+          gap: 0.5rem;
+          font-size: 0.6875rem;
+          letter-spacing: 0.06em;
+        }
+
+        .eyebrow::before {
+          width: 1.25rem;
+        }
+
         :root {
           --gap: 2.25rem;
         }
@@ -1478,6 +1498,63 @@
           display: none;
         }
       }
+
+      @media (min-width: 1200px) {
+        :root {
+          --gap: 2.25rem;
+        }
+
+        .wrap,
+        .sk-page {
+          max-width: 880px;
+          margin: 0 3rem 0 clamp(5rem, 11vw, 13rem);
+          padding: 0;
+        }
+
+        footer .wrap {
+          margin: 0 auto;
+        }
+
+        .langs {
+          display: block;
+        }
+
+        header,
+        .sk-page {
+          padding-top: 3rem;
+        }
+
+        .services-section,
+        .cases-section,
+        .tools-section,
+        .contact-section {
+          display: grid;
+          grid-template-columns: 200px minmax(0, 1fr);
+          column-gap: 2rem;
+        }
+
+        .services-section > *,
+        .cases-section > *,
+        .tools-section > *,
+        .contact-section > * {
+          grid-column: 2;
+        }
+
+        .services-section > .section-head,
+        .cases-section > .section-head,
+        .tools-section > .section-head,
+        .contact-section > .section-head {
+          grid-column: 1;
+          grid-row: 1 / span 12;
+          align-self: start;
+          margin-bottom: 0;
+        }
+
+        .contact-lead,
+        .case dl {
+          max-width: none;
+        }
+      }
     </style>
 
     <noscript>
@@ -1569,6 +1646,7 @@
         <i></i>
         <i></i>
         <i class="sk-short"></i>
+
         <i class="sk-rule"></i>
         <i class="sk-lead"></i>
         <i class="sk-lead"></i>
@@ -1616,8 +1694,10 @@
         <h1 class="reveal" style="--d: 0.15s">Muhammad Hridoy</h1>
         <p class="designation reveal" style="--d: 0.28s">Former Member Of VXNET Services</p>
         <p class="contact-lead reveal" style="--d: 0.38s">
-          I reverse engineer binaries, decrypt locked files, and deobfuscate code. Python, C, C++,
-          Kotlin, Go, Rust, JavaScript and anything compiled.
+          I reverse engineer binaries, decrypt locked files, and deobfuscate code.
+          <span class="langs"
+            >Python, C, C++, Kotlin, Go, Rust, JavaScript and anything compiled.</span
+          >
         </p>
       </header>
 
@@ -1633,7 +1713,7 @@
       </section>
 
       <section class="services-section">
-        <div class="section-head services reveal"><h2>Services</h2></div>
+        <div class="section-head reveal"><h2>Services</h2></div>
 
         <div class="svc reveal">
           <p class="svc-title">Binary Analysis</p>
@@ -1648,7 +1728,7 @@
             <p class="svc-title">Decompilation</p>
             <p class="contact-lead">
               I turn machine code and bytecode back into readable logic, including
-              <span class="nk-word"
+              <span class="nowrap"
                 ><button
                   type="button"
                   class="nk-toggle"
@@ -1700,7 +1780,7 @@
             <p class="contact-lead">
               Ten layers of base64 and a dozen eval calls is still just code. I unpack it all the
               way down, with
-              <span class="nk-word"
+              <span class="nowrap"
                 ><button
                   type="button"
                   class="nk-toggle"
@@ -1776,8 +1856,8 @@
             <dd>Nuitka-compiled Python application</dd>
             <dt>Work</dt>
             <dd>
-              Unpacked the onefile build, read the constants blob and traced the x86-64 calls back
-              to Python.
+              Unpacked the onefile build, read the constants blob and traced the
+              <span class="nowrap">x86-64</span> calls back to Python.
             </dd>
             <dt>Result</dt>
             <dd>Readable Python logic, ready to audit.</dd>
@@ -1953,7 +2033,7 @@
         <div class="section-head reveal"><h2>Get in touch</h2></div>
 
         <p class="contact-lead reveal" style="--d: 0.05s; margin-bottom: 1.5rem">
-          Tell me what you have, what happened, and what you need. I'll take a look.
+          Tell me what you have, what happened, and what you need.<br />I'll take a look.
         </p>
 
         <div class="contact-links reveal" style="--d: 0.15s">
