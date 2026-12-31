@@ -10,6 +10,15 @@
       content="Reverse engineering and software analysis: binary analysis, file decryption, decompilation, script decoding and malware analysis."
     />
     <meta name="theme-color" content="#fafaf9" />
+    <link rel="canonical" href="https://klein-website.github.io/" />
+    <link rel="icon" href="data:," />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://klein-website.github.io/" />
+    <meta property="og:title" content="Muhammad Hridoy" />
+    <meta
+      property="og:description"
+      content="Reverse engineering and software analysis: binary analysis, file decryption, decompilation, script decoding and malware analysis."
+    />
 
     <link rel="preconnect" href="https://fonts.googleapis.com" />
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -303,6 +312,7 @@
           will-change: auto;
         }
       }
+
       @media (pointer: coarse) {
         .orb {
           animation: none;
@@ -322,7 +332,8 @@
       .wrap {
         max-width: 700px;
         margin: 0 auto;
-        padding: 0 1.75rem;
+        padding: 0 max(1.75rem, env(safe-area-inset-right, 0px)) 0
+          max(1.75rem, env(safe-area-inset-left, 0px));
         position: relative;
         z-index: 1;
       }
@@ -923,6 +934,7 @@
         border-bottom: 1px solid var(--line);
         padding: var(--gap) 0;
       }
+
       .case dl {
         max-width: 560px;
         display: grid;
@@ -1270,7 +1282,8 @@
 
       @media (max-width: 560px) {
         .wrap {
-          padding: 0 1.1rem;
+          padding: 0 max(1.1rem, env(safe-area-inset-right, 0px)) 0
+            max(1.1rem, env(safe-area-inset-left, 0px));
         }
 
         .eyebrow {
@@ -1435,6 +1448,7 @@
         margin: 0 auto;
         padding: 4rem 1.75rem 0;
       }
+
       .sk-page i {
         position: relative;
         display: block;
@@ -1536,6 +1550,10 @@
         .intro-section,
         .sk-page {
           padding-left: calc(200px + 2rem);
+        }
+
+        .sk-page .sk-rule {
+          margin-left: calc(-200px - 2rem);
         }
 
         .services-section,
@@ -1702,7 +1720,7 @@
       </div>
     </div>
 
-    <div class="wrap">
+    <main class="wrap">
       <header>
         <p class="eyebrow reveal" style="--d: 0.05s">Reverse Engineering &amp; Software Analysis</p>
         <h1 class="reveal" style="--d: 0.15s">Muhammad Hridoy</h1>
@@ -2164,7 +2182,7 @@
           <span class="sr-only" id="btc-live" aria-live="polite"></span>
         </div>
       </section>
-    </div>
+    </main>
 
     <footer>
       <div class="wrap">
@@ -2478,7 +2496,7 @@
           observeAll();
           return wait(100);
         });
-        Promise.all([page, wait(1200)]).then(() => {
+        Promise.all([page, wait(700)]).then(() => {
           body.classList.remove("is-booting");
           body.classList.add("is-loaded");
           setTimeout(() => body.classList.add("is-live"), 1800);
