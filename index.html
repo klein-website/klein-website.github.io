@@ -734,22 +734,8 @@
       }
 
       .flow-brace i {
-        position: relative;
         height: 9px;
         border: 0 solid var(--maroon);
-      }
-
-      .flow-brace i::after {
-        content: "";
-        position: absolute;
-        width: 4px;
-        height: 4px;
-        border-radius: 50%;
-        background: var(--maroon);
-        box-shadow:
-          0 0 0 2px rgba(122, 31, 31, 0.1),
-          0 0 7px rgba(122, 31, 31, 0.35);
-        opacity: 0;
       }
 
       .flow-brace i:nth-child(1) {
@@ -757,20 +743,10 @@
         border-radius: 0 0 0 8px;
       }
 
-      .flow-brace i:nth-child(1)::after {
-        left: -2px;
-        bottom: -2px;
-      }
-
       .flow-brace i:nth-child(2) {
         align-self: end;
         border-width: 1px 1px 0 0;
         border-radius: 0 8px 0 0;
-      }
-
-      .flow-brace i:nth-child(2)::after {
-        left: -2px;
-        top: -2px;
       }
 
       .flow-brace i:nth-child(3) {
@@ -780,19 +756,9 @@
         border-radius: 8px 0 0 0;
       }
 
-      .flow-brace i:nth-child(3)::after {
-        left: -2px;
-        top: -2px;
-      }
-
       .flow-brace i:nth-child(4) {
         border-width: 0 1px 1px 0;
         border-radius: 0 0 8px 0;
-      }
-
-      .flow-brace i:nth-child(4)::after {
-        left: -2px;
-        bottom: -2px;
       }
 
       .flow-result {
@@ -832,51 +798,6 @@
 
       .nk-open .flow-brace {
         transition-delay: 0.2s;
-      }
-
-      .nk-open .flow-brace i::after {
-        opacity: 1;
-        animation: blood-flow 3.2s var(--ease-expo) infinite;
-      }
-
-      .nk-open .flow-brace i:nth-child(1)::after {
-        animation-name: blood-flow-left;
-      }
-
-      .nk-open .flow-brace i:nth-child(2)::after {
-        animation-name: blood-flow-left;
-        animation-delay: 0.35s;
-      }
-
-      .nk-open .flow-brace i:nth-child(3)::after {
-        animation-name: blood-flow-left;
-        animation-delay: 0.7s;
-      }
-
-      .nk-open .flow-brace i:nth-child(4)::after {
-        animation-name: blood-flow-left;
-        animation-delay: 1.05s;
-      }
-
-      @keyframes blood-flow-left {
-        0%,
-        12% {
-          left: -2px;
-          transform: scale(0.65);
-          opacity: 0;
-        }
-        22%,
-        70% {
-          left: -2px;
-          transform: scale(1);
-          opacity: 1;
-        }
-        88%,
-        100% {
-          left: calc(100% - 2px);
-          transform: scale(0.65);
-          opacity: 0;
-        }
       }
 
       .nk-open .flow-result {
@@ -1358,10 +1279,6 @@
           transition: none;
         }
 
-        .flow-brace i::after {
-          animation: none;
-        }
-
         .contact-link,
         .contact-link svg,
         .tag,
@@ -1596,8 +1513,17 @@
       .cfg text { fill: var(--ink); }
       .cfg-node { fill: var(--page); stroke: var(--maroon); stroke-opacity: 0.4; }
       .cfg-lit { fill: var(--maroon-soft); stroke: var(--maroon); stroke-width: 1.4; }
-      .cfg-edge, .cfg-head { fill: none; stroke: var(--maroon); stroke-opacity: 0.35; }
-      .cfg-pulse { fill: none; stroke: var(--maroon); stroke-width: 1.8; stroke-dasharray: 1; }
+      .cfg-edge,
+      .cfg-head {
+        fill: none;
+        stroke: var(--maroon);
+        stroke-width: 0.75;
+        stroke-linecap: round;
+        stroke-linejoin: round;
+      }
+      .cfg-edge { stroke-opacity: 0.28; }
+      .cfg-head { stroke-opacity: 0.32; }
+      .cfg-pulse { fill: none; stroke: var(--maroon); stroke-width: 1.1; stroke-linecap: round; stroke-dasharray: 1 14; }
       .cfg-p0 { animation: cfg-p0 3.5s linear infinite; }
       .cfg-p1 { animation: cfg-p1 7s linear infinite; }
       .cfg-p2 { animation: cfg-p2 7s linear infinite; }
@@ -1611,12 +1537,12 @@
       .cfg-g4 { animation: cfg-g4 3.5s ease-in-out infinite; }
       .cfg-g5 { animation: cfg-g5 3.5s ease-in-out infinite; }
       .cfg:not(.visible) *, body.is-paused .cfg * { animation-play-state: paused; }
-      @keyframes cfg-p0 { 0%, 0% { stroke-dashoffset: 1; } 34.3%, 100% { stroke-dashoffset: -1; } }
-      @keyframes cfg-p1 { 0%, 10% { stroke-dashoffset: 1; } 27.1%, 100% { stroke-dashoffset: -1; } }
-      @keyframes cfg-p2 { 0%, 60% { stroke-dashoffset: 1; } 77.1%, 100% { stroke-dashoffset: -1; } }
-      @keyframes cfg-p3 { 0%, 20% { stroke-dashoffset: 1; } 37.1%, 100% { stroke-dashoffset: -1; } }
-      @keyframes cfg-p4 { 0%, 70% { stroke-dashoffset: 1; } 87.1%, 100% { stroke-dashoffset: -1; } }
-      @keyframes cfg-p5 { 0%, 60% { stroke-dashoffset: 1; } 94.3%, 100% { stroke-dashoffset: -1; } }
+      @keyframes cfg-p0 { 0%, 0% { stroke-dashoffset: 15; } 34.3%, 100% { stroke-dashoffset: -15; } }
+      @keyframes cfg-p1 { 0%, 10% { stroke-dashoffset: 15; } 27.1%, 100% { stroke-dashoffset: -15; } }
+      @keyframes cfg-p2 { 0%, 60% { stroke-dashoffset: 15; } 77.1%, 100% { stroke-dashoffset: -15; } }
+      @keyframes cfg-p3 { 0%, 20% { stroke-dashoffset: 15; } 37.1%, 100% { stroke-dashoffset: -15; } }
+      @keyframes cfg-p4 { 0%, 70% { stroke-dashoffset: 15; } 87.1%, 100% { stroke-dashoffset: -15; } }
+      @keyframes cfg-p5 { 0%, 60% { stroke-dashoffset: 15; } 94.3%, 100% { stroke-dashoffset: -15; } }
       @keyframes cfg-g0 { 0% { opacity: 1; } 22%, 88% { opacity: 0; } 100% { opacity: 1; } }
       @keyframes cfg-g1 { 0%, 7% { opacity: 0; } 17% { opacity: 1; } 40%, 100% { opacity: 0; } }
       @keyframes cfg-g2 { 0%, 13.6% { opacity: 0; } 18.6% { opacity: 1; } 31%, 100% { opacity: 0; } }
