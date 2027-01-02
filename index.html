@@ -1518,7 +1518,7 @@
         }
       }
 
-      @media (min-width: 1200px) {
+      @media (min-width: 960px) {
         :root {
           --gap: 2.25rem;
         }
@@ -1583,6 +1583,58 @@
         .case dl {
           max-width: none;
         }
+      }
+
+      .rs { display: none; container-type: inline-size; width: 100%; }
+      .rs-in { font: 400 5cqw/1.6667 "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; font-variant-ligatures: none; white-space: nowrap; color: var(--ink); }
+      .rs-asm { position: relative; }
+      .rs-row { display: grid; grid-template-columns: 9.556em 4em 1fr; }
+      .rs-h { color: var(--ink-muted); opacity: 0.55; }
+      .rs-t { grid-column: 2 / 4; display: grid; grid-template-columns: 4em 1fr; opacity: 0.8; }
+      .rs-t span + span { color: var(--ink-soft); }
+      .rs-t .rs-fn, .rs-src .rs-fn { color: var(--maroon); }
+      .rs-scan { position: absolute; inset: 0; opacity: 0; pointer-events: none; }
+      .rs-scan::before, .rs-scan::after { content: ""; position: absolute; left: 0; right: 0; }
+      .rs-scan::before { bottom: 100%; height: 1.8em; background: linear-gradient(rgba(122, 31, 31, 0), rgba(122, 31, 31, 0.14)); }
+      .rs-scan::after { top: 0; height: 1px; background: var(--maroon); }
+      .rs-rule { display: block; height: 1px; margin: 0.7em 0 0.8em; background: var(--line); transform-origin: 0 50%; }
+      .rs-src { line-height: 1.889; }
+      .rs-kw { color: var(--ink-muted); }
+      .rs-ind { padding-left: 1.333em; }
+      .rs-h, .rs-t, .rs-scan, .rs-rule, .rs-src p { animation-duration: 9s; animation-iteration-count: infinite; animation-timing-function: var(--ease-expo); }
+      .rs-h { animation-name: rs-hex; }
+      .rs-scan { animation-name: rs-scan; animation-timing-function: linear; }
+      .rs-rule { animation-name: rs-rule; }
+      .rs-a0 { animation-name: rs-a0; }
+      .rs-a1 { animation-name: rs-a1; }
+      .rs-a2 { animation-name: rs-a2; }
+      .rs-a3 { animation-name: rs-a3; }
+      .rs-a4 { animation-name: rs-a4; }
+      .rs-a5 { animation-name: rs-a5; }
+      .rs-s0 { animation-name: rs-s0; }
+      .rs-s1 { animation-name: rs-s1; }
+      .rs-s2 { animation-name: rs-s2; }
+      .rs:not(.visible) *, body.is-paused .rs * { animation-play-state: paused; }
+      @keyframes rs-hex { 0%, 37% { opacity: 0.9; } 46%, 90% { opacity: 0.55; } 98%, 100% { opacity: 0.9; } }
+      @keyframes rs-scan { 0%, 4.44% { opacity: 0; transform: translateY(0); } 7% { opacity: 1; } 31.11% { opacity: 1; transform: translateY(100%); } 36%, 100% { opacity: 0; transform: translateY(100%); } }
+      @keyframes rs-rule { 0%, 35% { opacity: 1; transform: scaleX(0); } 46%, 90% { opacity: 1; transform: scaleX(1); } 97%, 100% { opacity: 0; transform: scaleX(1); } }
+      @keyframes rs-a0 { 0%, 6.7% { opacity: 0; transform: translateX(-0.6em); } 13%, 37% { opacity: 1; transform: none; } 46%, 90% { opacity: 0.8; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+      @keyframes rs-a1 { 0%, 11.1% { opacity: 0; transform: translateX(-0.6em); } 17.4%, 37% { opacity: 1; transform: none; } 46%, 90% { opacity: 0.8; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+      @keyframes rs-a2 { 0%, 15.6% { opacity: 0; transform: translateX(-0.6em); } 21.9%, 37% { opacity: 1; transform: none; } 46%, 90% { opacity: 0.8; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+      @keyframes rs-a3 { 0%, 20% { opacity: 0; transform: translateX(-0.6em); } 26.3%, 37% { opacity: 1; transform: none; } 46%, 90% { opacity: 0.8; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+      @keyframes rs-a4 { 0%, 24.4% { opacity: 0; transform: translateX(-0.6em); } 30.7%, 37% { opacity: 1; transform: none; } 46%, 90% { opacity: 0.8; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+      @keyframes rs-a5 { 0%, 28.9% { opacity: 0; transform: translateX(-0.6em); } 35.2%, 37% { opacity: 1; transform: none; } 46%, 90% { opacity: 0.8; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+      @keyframes rs-s0 { 0%, 39% { opacity: 0; transform: translateY(0.5em); } 47%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+      @keyframes rs-s1 { 0%, 41.7% { opacity: 0; transform: translateY(0.5em); } 49.7%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+      @keyframes rs-s2 { 0%, 44.4% { opacity: 0; transform: translateY(0.5em); } 52.4%, 90% { opacity: 1; transform: none; } 97%, 100% { opacity: 0; transform: none; } }
+
+      @media (min-width: 960px) {
+        .intro-section { display: grid; grid-template-columns: 200px minmax(0, 1fr); column-gap: 2rem; align-items: center; padding-left: 0; }
+        .rs { display: block; }
+      }
+
+      @media (prefers-reduced-motion: reduce) {
+        .rs * { animation: none !important; }
       }
     </style>
 
@@ -1662,6 +1714,10 @@
         .ticker-group li {
           padding: 0;
         }
+
+        .rs * {
+          animation: none !important;
+        }
       </style>
     </noscript>
   </head>
@@ -1731,14 +1787,35 @@
       </header>
 
       <section class="intro-section">
-        <p class="lines intro-lead">
-          <span class="ln" style="--n: 0">Something unknown?</span>
-          <span class="ln" style="--n: 1">Script that makes no sense?</span>
-          <span class="ln" style="--n: 2">Raw binary without context?</span>
-        </p>
-        <p class="contact-lead reveal" style="--d: 0.08s">
-          Send the file, and I'll tell you what it hides and what it actually does.
-        </p>
+        <figure class="rs reveal" role="img" aria-label="Machine code bytes resolving into assembly and then source code">
+          <div class="rs-in" aria-hidden="true">
+            <div class="rs-asm">
+              <p class="rs-row"><span class="rs-h">48 83 EC 28</span><span class="rs-t rs-a0"><span>sub</span><span>rsp, 0x28</span></span></p>
+              <p class="rs-row"><span class="rs-h">E8 1F 03 00 00</span><span class="rs-t rs-a1"><span>call</span><span class="rs-fn">derive_key</span></span></p>
+              <p class="rs-row"><span class="rs-h">48 89 C1</span><span class="rs-t rs-a2"><span>mov</span><span>rcx, rax</span></span></p>
+              <p class="rs-row"><span class="rs-h">E8 5A 02 00 00</span><span class="rs-t rs-a3"><span>call</span><span class="rs-fn">decrypt</span></span></p>
+              <p class="rs-row"><span class="rs-h">48 83 C4 28</span><span class="rs-t rs-a4"><span>add</span><span>rsp, 0x28</span></span></p>
+              <p class="rs-row"><span class="rs-h">C3</span><span class="rs-t rs-a5"><span>ret</span><span></span></span></p>
+              <div class="rs-scan"></div>
+            </div>
+            <span class="rs-rule"></span>
+            <div class="rs-src">
+              <p class="rs-s0"><span class="rs-kw">fn</span> <span class="rs-fn">unlock</span>()</p>
+              <p class="rs-s1 rs-ind">key = <span class="rs-fn">derive_key</span>()</p>
+              <p class="rs-s2 rs-ind"><span class="rs-kw">return</span> <span class="rs-fn">decrypt</span>(key)</p>
+            </div>
+          </div>
+        </figure>
+        <div class="intro-copy">
+          <p class="lines intro-lead">
+            <span class="ln" style="--n: 0">Something unknown?</span>
+            <span class="ln" style="--n: 1">Script that makes no sense?</span>
+            <span class="ln" style="--n: 2">Raw binary without context?</span>
+          </p>
+          <p class="contact-lead reveal" style="--d: 0.08s">
+            Send the file, and I'll tell you what it hides and what it actually does.
+          </p>
+        </div>
       </section>
 
       <section class="services-section">
