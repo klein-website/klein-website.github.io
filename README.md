@@ -4,8 +4,6 @@
 
 [Visit the site](https://klein-website.github.io/)
 
-`unknown` → `unpacked` → `understood`
-
 </div>
 
 ## About
@@ -66,6 +64,7 @@ print(base64.b64decode("=4yclRWaoBCdpBCdhh2dgU3b5BCbsVGdgwGbnkEIk5WYgwSZslmZgUGa
 
 - Plain HTML, CSS and JavaScript in one file, about 80 KB
 - Hero animation on desktop that resolves bytes into assembly and then source
+- Control flow tree beside the name on desktop, with a looping execution trace
 - Two-column desktop layout
 - Shimmer loading skeleton
 - Smooth CSS animations, with [Motion](https://motion.dev) for the tap effect on buttons
