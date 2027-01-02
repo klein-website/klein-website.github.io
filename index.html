@@ -324,8 +324,7 @@
         animation-play-state: paused, running;
       }
 
-      body.is-paused .orb,
-      body.is-paused .ticker-track {
+      body.is-paused .orb {
         animation-play-state: paused;
       }
 
@@ -338,15 +337,13 @@
       }
 
       .wrap,
-      footer,
-      .ticker {
+      footer {
         opacity: 0;
         transition: opacity 0.7s var(--ease-out);
       }
 
       body.is-ready .wrap,
-      body.is-ready footer,
-      body.is-ready .ticker {
+      body.is-ready footer {
         opacity: 1;
       }
 
@@ -1180,88 +1177,6 @@
         white-space: nowrap;
       }
 
-      .ticker {
-        position: relative;
-        z-index: 2;
-        display: flex;
-        align-items: center;
-        min-height: 2.5rem;
-        overflow: hidden;
-        background: var(--page-warm);
-        border-bottom: 1px solid var(--line);
-      }
-
-      .ticker::before,
-      .ticker::after {
-        content: "";
-        position: absolute;
-        top: 0;
-        bottom: 0;
-        width: 2.25rem;
-        z-index: 1;
-        pointer-events: none;
-      }
-
-      .ticker::before {
-        left: 0;
-        background: linear-gradient(90deg, var(--page-warm), transparent);
-      }
-
-      .ticker::after {
-        right: 0;
-        background: linear-gradient(270deg, var(--page-warm), transparent);
-      }
-
-      .ticker-track {
-        display: flex;
-        flex-shrink: 0;
-        width: max-content;
-        animation: ticker-loop 46s linear infinite;
-        will-change: transform;
-      }
-
-      .ticker-group {
-        flex-shrink: 0;
-        display: flex;
-        align-items: center;
-        list-style: none;
-      }
-
-      .ticker-group li {
-        display: flex;
-        align-items: center;
-        padding: 0.65rem 0;
-        white-space: nowrap;
-        font-size: 0.8125rem;
-        font-weight: 500;
-        letter-spacing: 0.01em;
-        color: var(--ink-soft);
-      }
-
-      .ticker-group li::after {
-        content: "";
-        flex-shrink: 0;
-        width: 1px;
-        height: 14px;
-        margin: 0 2.25rem;
-        background: var(--maroon);
-      }
-
-      @keyframes ticker-loop {
-        from {
-          transform: translate3d(0, 0, 0);
-        }
-
-        to {
-          transform: translate3d(calc(-100% / 3), 0, 0);
-        }
-      }
-
-      .ticker.is-held .ticker-track,
-      .ticker.is-offscreen .ticker-track {
-        animation-play-state: paused;
-      }
-
       footer {
         border-top: 1px solid var(--line);
         padding: 1.25rem 0;
@@ -1316,14 +1231,6 @@
 
         .tool-title {
           font-size: 1.25rem;
-        }
-
-        .ticker-group li {
-          font-size: 0.8125rem;
-        }
-
-        .ticker-group li::after {
-          margin: 0 1.6rem;
         }
       }
 
@@ -1383,32 +1290,6 @@
         .nk-toggle {
           transition: none !important;
         }
-
-        .ticker-track {
-          width: 100%;
-          flex-shrink: 1;
-          animation: none;
-          will-change: auto;
-        }
-
-        .ticker-group[aria-hidden="true"],
-        .ticker::before,
-        .ticker::after,
-        .ticker-group li::after {
-          display: none;
-        }
-
-        .ticker-group {
-          flex-shrink: 1;
-          flex-wrap: wrap;
-          justify-content: center;
-          gap: 0.1rem 1.6rem;
-          padding: 0.55rem 1.1rem;
-        }
-
-        .ticker-group li {
-          padding: 0;
-        }
       }
 
       .skeleton {
@@ -1427,17 +1308,11 @@
         visibility: hidden;
       }
 
-      body.is-booting :is(.wrap, .ticker, footer),
-      body.is-booting :is(.wrap, .ticker, footer) *,
-      body.is-booting :is(.wrap, .ticker, footer) *::before,
-      body.is-booting :is(.wrap, .ticker, footer) *::after {
+      body.is-booting :is(.wrap, footer),
+      body.is-booting :is(.wrap, footer) *,
+      body.is-booting :is(.wrap, footer) *::before,
+      body.is-booting :is(.wrap, footer) *::after {
         transition: none !important;
-      }
-
-      .sk-ticker {
-        height: 2.5rem;
-        background: var(--page-warm);
-        border-bottom: 1px solid var(--line);
       }
 
       .sk-page {
@@ -1633,8 +1508,46 @@
         .rs { display: block; }
       }
 
+      .cfg { display: none; }
+      .cfg svg { display: block; flex-shrink: 0; width: 130px; height: auto; overflow: visible; font: 400 8px "JetBrains Mono", ui-monospace, Menlo, Consolas, monospace; letter-spacing: 0; text-anchor: middle; }
+      .cfg text { fill: var(--ink); }
+      .cfg-node { fill: var(--page); stroke: var(--maroon); stroke-opacity: 0.4; }
+      .cfg-lit { fill: var(--maroon-soft); stroke: var(--maroon); stroke-width: 1.4; }
+      .cfg-edge, .cfg-head { fill: none; stroke: var(--maroon); stroke-opacity: 0.35; }
+      .cfg-pulse { fill: none; stroke: var(--maroon); stroke-width: 1.8; stroke-dasharray: 1; }
+      .cfg-p0 { animation: cfg-p0 3.5s linear infinite; }
+      .cfg-p1 { animation: cfg-p1 7s linear infinite; }
+      .cfg-p2 { animation: cfg-p2 7s linear infinite; }
+      .cfg-p3 { animation: cfg-p3 7s linear infinite; }
+      .cfg-p4 { animation: cfg-p4 7s linear infinite; }
+      .cfg-p5 { animation: cfg-p5 3.5s linear infinite; }
+      .cfg-g0 { animation: cfg-g0 3.5s ease-in-out infinite; }
+      .cfg-g1 { animation: cfg-g1 3.5s ease-in-out infinite; }
+      .cfg-g2 { animation: cfg-g2 7s ease-in-out infinite; }
+      .cfg-g3 { animation: cfg-g3 7s ease-in-out infinite; }
+      .cfg-g4 { animation: cfg-g4 3.5s ease-in-out infinite; }
+      .cfg-g5 { animation: cfg-g5 3.5s ease-in-out infinite; }
+      .cfg:not(.visible) *, body.is-paused .cfg * { animation-play-state: paused; }
+      @keyframes cfg-p0 { 0%, 0% { stroke-dashoffset: 1; } 34.3%, 100% { stroke-dashoffset: -1; } }
+      @keyframes cfg-p1 { 0%, 10% { stroke-dashoffset: 1; } 27.1%, 100% { stroke-dashoffset: -1; } }
+      @keyframes cfg-p2 { 0%, 60% { stroke-dashoffset: 1; } 77.1%, 100% { stroke-dashoffset: -1; } }
+      @keyframes cfg-p3 { 0%, 20% { stroke-dashoffset: 1; } 37.1%, 100% { stroke-dashoffset: -1; } }
+      @keyframes cfg-p4 { 0%, 70% { stroke-dashoffset: 1; } 87.1%, 100% { stroke-dashoffset: -1; } }
+      @keyframes cfg-p5 { 0%, 60% { stroke-dashoffset: 1; } 94.3%, 100% { stroke-dashoffset: -1; } }
+      @keyframes cfg-g0 { 0% { opacity: 1; } 22%, 88% { opacity: 0; } 100% { opacity: 1; } }
+      @keyframes cfg-g1 { 0%, 7% { opacity: 0; } 17% { opacity: 1; } 40%, 100% { opacity: 0; } }
+      @keyframes cfg-g2 { 0%, 13.6% { opacity: 0; } 18.6% { opacity: 1; } 31%, 100% { opacity: 0; } }
+      @keyframes cfg-g3 { 0%, 63.6% { opacity: 0; } 68.6% { opacity: 1; } 81%, 100% { opacity: 0; } }
+      @keyframes cfg-g4 { 0%, 47% { opacity: 0; } 57% { opacity: 1; } 80%, 100% { opacity: 0; } }
+      @keyframes cfg-g5 { 0%, 67% { opacity: 0; } 77% { opacity: 1; } 100% { opacity: 0; } }
+
+      @media (min-width: 960px) {
+        header { position: relative; }
+        .cfg { display: flex; align-items: center; justify-content: center; position: absolute; top: 0; bottom: 0; left: calc(-1 * clamp(5rem, 11vw, 13rem)); width: calc(clamp(5rem, 11vw, 13rem) + 200px); padding: 40px 0 0 120px; }
+      }
+
       @media (prefers-reduced-motion: reduce) {
-        .rs * { animation: none !important; }
+        .rs *, .cfg * { animation: none !important; }
       }
     </style>
 
@@ -1648,8 +1561,7 @@
           display: none;
         }
         .wrap,
-        footer,
-        .ticker {
+        footer {
           opacity: 1;
         }
 
@@ -1690,32 +1602,7 @@
           transform: none;
         }
 
-        .ticker-track {
-          width: 100%;
-          flex-shrink: 1;
-          animation: none;
-        }
-
-        .ticker-group[aria-hidden="true"],
-        .ticker::before,
-        .ticker::after,
-        .ticker-group li::after {
-          display: none;
-        }
-
-        .ticker-group {
-          flex-shrink: 1;
-          flex-wrap: wrap;
-          justify-content: center;
-          gap: 0.1rem 1.6rem;
-          padding: 0.55rem 1.1rem;
-        }
-
-        .ticker-group li {
-          padding: 0;
-        }
-
-        .rs * {
+        .rs *, .cfg * {
           animation: none !important;
         }
       </style>
@@ -1723,7 +1610,6 @@
   </head>
   <body class="is-booting">
     <div class="skeleton" aria-hidden="true">
-      <div class="sk-ticker"></div>
       <div class="sk-page">
         <i class="sk-label"></i>
         <i class="sk-title"></i>
@@ -1747,32 +1633,6 @@
     <div class="orb orb-2"></div>
     <div class="orb orb-3"></div>
 
-    <div class="ticker" id="ticker" role="region" aria-label="Security notice">
-      <div class="ticker-track">
-        <ul class="ticker-group">
-          <li>No credentials or private keys are ever required</li>
-          <li>All files and findings remain strictly confidential</li>
-          <li>This site uses no cookies, analytics or trackers</li>
-          <li>Malicious samples must be sent in an encrypted archive</li>
-          <li>Authorization must be confirmed before any analysis begins</li>
-        </ul>
-        <ul class="ticker-group" aria-hidden="true">
-          <li>No credentials or private keys are ever required</li>
-          <li>All files and findings remain strictly confidential</li>
-          <li>This site uses no cookies, analytics or trackers</li>
-          <li>Malicious samples must be sent in an encrypted archive</li>
-          <li>Authorization must be confirmed before any analysis begins</li>
-        </ul>
-        <ul class="ticker-group" aria-hidden="true">
-          <li>No credentials or private keys are ever required</li>
-          <li>All files and findings remain strictly confidential</li>
-          <li>This site uses no cookies, analytics or trackers</li>
-          <li>Malicious samples must be sent in an encrypted archive</li>
-          <li>Authorization must be confirmed before any analysis begins</li>
-        </ul>
-      </div>
-    </div>
-
     <main class="wrap">
       <header>
         <p class="eyebrow reveal" style="--d: 0.05s">Reverse Engineering &amp; Software Analysis</p>
@@ -1784,6 +1644,22 @@
             >Python, C, C++, Kotlin, Go, Rust, JavaScript and anything compiled.</span
           >
         </p>
+        <figure class="cfg reveal" style="--d: 0.3s" role="img" aria-label="A control flow tree with an execution trace running through both branches">
+          <svg viewBox="77 1 114 168" aria-hidden="true">
+            <path class="cfg-edge" d="M134 21V37" /><path class="cfg-head" d="M131.8 34L134 37L136.2 34" /><path class="cfg-pulse cfg-p0" pathLength="1" d="M134 21V37" />
+            <path class="cfg-edge" d="M126 55C126 68 104 66 104 77" /><path class="cfg-head" d="M101.8 74L104 77L106.2 74" /><path class="cfg-pulse cfg-p1" pathLength="1" d="M126 55C126 68 104 66 104 77" />
+            <path class="cfg-edge" d="M142 55C142 68 164 66 164 77" /><path class="cfg-head" d="M161.8 74L164 77L166.2 74" /><path class="cfg-pulse cfg-p2" pathLength="1" d="M142 55C142 68 164 66 164 77" />
+            <path class="cfg-edge" d="M104 95C104 108 126 106 126 117" /><path class="cfg-head" d="M123.8 114L126 117L128.2 114" /><path class="cfg-pulse cfg-p3" pathLength="1" d="M104 95C104 108 126 106 126 117" />
+            <path class="cfg-edge" d="M164 95C164 108 142 106 142 117" /><path class="cfg-head" d="M139.8 114L142 117L144.2 114" /><path class="cfg-pulse cfg-p4" pathLength="1" d="M164 95C164 108 142 106 142 117" />
+            <path class="cfg-edge" d="M134 135V149" /><path class="cfg-head" d="M131.8 146L134 149L136.2 146" /><path class="cfg-pulse cfg-p5" pathLength="1" d="M134 135V149" />
+            <rect class="cfg-node" x="109" y="3" width="50" height="18" rx="3" /><rect class="cfg-lit cfg-g0" x="109" y="3" width="50" height="18" rx="3" /><text x="134" y="14.8">0x401000</text>
+            <rect class="cfg-node" x="109" y="37" width="50" height="18" rx="3" /><rect class="cfg-lit cfg-g1" x="109" y="37" width="50" height="18" rx="3" /><text x="134" y="48.8">0x401024</text>
+            <rect class="cfg-node" x="79" y="77" width="50" height="18" rx="3" /><rect class="cfg-lit cfg-g2" x="79" y="77" width="50" height="18" rx="3" /><text x="104" y="88.8">0x401058</text>
+            <rect class="cfg-node" x="139" y="77" width="50" height="18" rx="3" /><rect class="cfg-lit cfg-g3" x="139" y="77" width="50" height="18" rx="3" /><text x="164" y="88.8">0x401072</text>
+            <rect class="cfg-node" x="109" y="117" width="50" height="18" rx="3" /><rect class="cfg-lit cfg-g4" x="109" y="117" width="50" height="18" rx="3" /><text x="134" y="128.8">0x4010B0</text>
+            <rect class="cfg-node" x="109" y="149" width="50" height="18" rx="3" /><rect class="cfg-lit cfg-g5" x="109" y="149" width="50" height="18" rx="3" /><text x="134" y="160.8">0x4010D8</text>
+          </svg>
+        </figure>
       </header>
 
       <section class="intro-section">
@@ -2464,74 +2340,6 @@
           });
         };
 
-        const initTicker = () => {
-          const ticker = $("#ticker");
-          const track = ticker && $(".ticker-track", ticker);
-          if (!track) return;
-          let hovered = false,
-            pressed = false,
-            rate = 1,
-            target = 1,
-            from = 1,
-            started = 0,
-            frame = 0,
-            anim;
-          const apply = (v) => {
-            if (anim.updatePlaybackRate) anim.updatePlaybackRate(v);
-            else anim.playbackRate = v;
-          };
-          const step = () => {
-            const t = Math.min(1, (performance.now() - started) / 320);
-            const eased = target < from ? 1 - (1 - t) ** 3 : t * t * (3 - 2 * t);
-            rate = from + (target - from) * eased;
-            apply(rate);
-            if (t < 1) frame = requestAnimationFrame(step);
-            else if (target === 0) ticker.classList.add("is-held");
-          };
-          const retarget = () => {
-            const next = hovered || pressed ? 0 : 1;
-            if (next === target) return;
-            target = next;
-            cancelAnimationFrame(frame);
-            anim = track.getAnimations?.()[0];
-            if (!anim) {
-              rate = next;
-              ticker.classList.toggle("is-held", next === 0);
-              return;
-            }
-            ticker.classList.remove("is-held");
-            from = rate;
-            started = performance.now();
-            frame = requestAnimationFrame(step);
-          };
-          ticker.addEventListener("pointerenter", (e) => {
-            if (e.pointerType !== "touch") {
-              hovered = true;
-              retarget();
-            }
-          });
-          ticker.addEventListener("pointerleave", () => {
-            hovered = false;
-            pressed = false;
-            retarget();
-          });
-          ticker.addEventListener("pointerdown", () => {
-            pressed = true;
-            retarget();
-          });
-          ["pointerup", "pointercancel"].forEach((t) =>
-            ticker.addEventListener(t, () => {
-              pressed = false;
-              retarget();
-            }),
-          );
-          if ("IntersectionObserver" in window) {
-            new IntersectionObserver(([entry]) =>
-              ticker.classList.toggle("is-offscreen", !entry.isIntersecting),
-            ).observe(ticker);
-          }
-        };
-
         const observeAll = initReveal();
         $("#footer-year").textContent =
           `© ${new Date().getFullYear()} · Reverse Engineering & Analysis`;
@@ -2543,7 +2351,6 @@
         };
         if (window.Motion) startMotion();
         else $("#motion").addEventListener("load", startMotion);
-        initTicker();
         document.addEventListener("visibilitychange", () =>
           body.classList.toggle("is-paused", document.hidden),
         );
