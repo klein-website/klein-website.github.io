@@ -734,8 +734,22 @@
       }
 
       .flow-brace i {
+        position: relative;
         height: 9px;
         border: 0 solid var(--maroon);
+      }
+
+      .flow-brace i::after {
+        content: "";
+        position: absolute;
+        width: 4px;
+        height: 4px;
+        border-radius: 50%;
+        background: var(--maroon);
+        box-shadow:
+          0 0 0 2px rgba(122, 31, 31, 0.1),
+          0 0 7px rgba(122, 31, 31, 0.35);
+        opacity: 0;
       }
 
       .flow-brace i:nth-child(1) {
@@ -743,10 +757,20 @@
         border-radius: 0 0 0 8px;
       }
 
+      .flow-brace i:nth-child(1)::after {
+        left: -2px;
+        bottom: -2px;
+      }
+
       .flow-brace i:nth-child(2) {
         align-self: end;
         border-width: 1px 1px 0 0;
         border-radius: 0 8px 0 0;
+      }
+
+      .flow-brace i:nth-child(2)::after {
+        left: -2px;
+        top: -2px;
       }
 
       .flow-brace i:nth-child(3) {
@@ -756,9 +780,19 @@
         border-radius: 8px 0 0 0;
       }
 
+      .flow-brace i:nth-child(3)::after {
+        left: -2px;
+        top: -2px;
+      }
+
       .flow-brace i:nth-child(4) {
         border-width: 0 1px 1px 0;
         border-radius: 0 0 8px 0;
+      }
+
+      .flow-brace i:nth-child(4)::after {
+        left: -2px;
+        bottom: -2px;
       }
 
       .flow-result {
@@ -798,6 +832,51 @@
 
       .nk-open .flow-brace {
         transition-delay: 0.2s;
+      }
+
+      .nk-open .flow-brace i::after {
+        opacity: 1;
+        animation: blood-flow 3.2s var(--ease-expo) infinite;
+      }
+
+      .nk-open .flow-brace i:nth-child(1)::after {
+        animation-name: blood-flow-left;
+      }
+
+      .nk-open .flow-brace i:nth-child(2)::after {
+        animation-name: blood-flow-left;
+        animation-delay: 0.35s;
+      }
+
+      .nk-open .flow-brace i:nth-child(3)::after {
+        animation-name: blood-flow-left;
+        animation-delay: 0.7s;
+      }
+
+      .nk-open .flow-brace i:nth-child(4)::after {
+        animation-name: blood-flow-left;
+        animation-delay: 1.05s;
+      }
+
+      @keyframes blood-flow-left {
+        0%,
+        12% {
+          left: -2px;
+          transform: scale(0.65);
+          opacity: 0;
+        }
+        22%,
+        70% {
+          left: -2px;
+          transform: scale(1);
+          opacity: 1;
+        }
+        88%,
+        100% {
+          left: calc(100% - 2px);
+          transform: scale(0.65);
+          opacity: 0;
+        }
       }
 
       .nk-open .flow-result {
@@ -1277,6 +1356,10 @@
         .flow-brace,
         .flow-result {
           transition: none;
+        }
+
+        .flow-brace i::after {
+          animation: none;
         }
 
         .contact-link,
